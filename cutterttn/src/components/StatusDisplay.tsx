@@ -1,5 +1,15 @@
-export const StatusDisplay = ({ status, progress, isLoading }) => {
-  if (!status) return;
+type StatusDisplayProps = {
+  status?: string | null;
+  progress?: number;
+  isLoading?: boolean;
+};
+
+export const StatusDisplay = ({
+  status,
+  progress = 0,
+  isLoading = false,
+}: StatusDisplayProps) => {
+  if (!status) return null;
 
   return (
     <div className="mt-6">
@@ -11,7 +21,8 @@ export const StatusDisplay = ({ status, progress, isLoading }) => {
         <div className="w-full bg-slate-200 rounded-full h-2.5 my-4 overflow-hidden">
           <div
             className="bg-blue-600 h-2.5 rounded-full transition-all duration-300"
-            style={{ width: `${progress}%` }}></div>
+            style={{ width: `${progress}%` }}
+          />
         </div>
       )}
     </div>

@@ -11,15 +11,7 @@ export type Format = {
   ext?: string;
 };
 
-
 type ModuleGroup = "video" | "audio";
-
-type FormatCardProps = {
-  format: Format;
-  group: ModuleGroup;
-  onSelectFormat: (formatId: string) => void;
-  onPopup: (open: boolean) => void;
-};
 
 type FormatListProps = {
   title: string;

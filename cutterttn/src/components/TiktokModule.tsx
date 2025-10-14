@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { sendLog } from "@/services/logService";
 import { getVideoFormats } from "@/services/formatService";
-import groupFormats, { GroupedFormats } from "@/utils/format";
+import groupFormats, { GrouppedFormats } from "@/utils/format";
 import Image from "next/image";
 import FormatCard from "./FormatCard";
 import SuccessPopup from "./SuccessPopup";
@@ -11,7 +11,7 @@ import axios from "axios";
 export default function TiktokModule() {
   const [url, setUrl] = useState<string>("");
   const [status, setStatus] = useState<string>("");
-  const [formatsGrouped, setFormatsGrouped] = useState<GroupedFormats>({
+  const [formatsGrouped, setFormatsGrouped] = useState<GrouppedFormats>({
     videos: [],
     audios: [],
   });
@@ -32,7 +32,7 @@ export default function TiktokModule() {
     }
   }, [formatsGrouped, loading]);
 
-  const handlePopupFromChild = (popup) => {
+  const handlePopupFromChild = (popup: boolean) => {
     setPopupFromChild(popup);
   };
 
@@ -108,7 +108,6 @@ export default function TiktokModule() {
       window.URL.revokeObjectURL(downloadUrl);
 
       await sendLog({
-        logId: crypto.randomUUID(),
         userId: "u123",
         action: "download",
         status: "completed",
@@ -133,7 +132,7 @@ export default function TiktokModule() {
     fetchTiktokThumnbnail(url);
   };
 
-  const fetchTiktokThumnbnail = async (url) => {
+  const fetchTiktokThumnbnail = async (url: string) => {
     await axios
       .post("http://localhost:8000/api/get-tiktok-thumbnail", {
         url: url,
@@ -325,6 +324,7 @@ export default function TiktokModule() {
                             format={f}
                             onSelectFormat={handleDownloading}
                             onPopup={handlePopupFromChild}
+                            group="video"
                           />
                         ))}
                       </div>
@@ -343,6 +343,7 @@ export default function TiktokModule() {
                             key={f.format_id}
                             format={f}
                             onSelectFormat={handleDownloading}
+                            onPopup={handlePopupFromChild}
                             group="audio"
                           />
                         ))}

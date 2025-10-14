@@ -8,7 +8,7 @@ import { YoutubeIcon } from "./Icons"; // Import YoutubeIcon
 
 import { sendLog } from "@/services/logService";
 import { getVideoFormats } from "@/services/formatService";
-import groupFormats, { GroupedFormats } from "@/utils/format";
+import groupFormats, { GrouppedFormats } from "@/utils/format";
 import SuccessPopup from "./SuccessPopup";
 
 const Header = () => (
@@ -28,7 +28,7 @@ const Header = () => (
 export default function YoutubeModule() {
   const [url, setUrl] = useState<string>("");
   const [status, setStatus] = useState<string>("");
-  const [formatsGrouped, setFormatsGrouped] = useState<GroupedFormats>({
+  const [formatsGrouped, setFormatsGrouped] = useState<GrouppedFormats>({
     videos: [],
     audios: [],
   });
@@ -49,7 +49,7 @@ export default function YoutubeModule() {
     }
   }, [formatsGrouped, loading]);
 
-  const handlePopupFromChild = (popup) => {
+  const handlePopupFromChild = (popup: boolean) => {
     setPopupFromChild(popup);
   };
 
@@ -122,7 +122,6 @@ export default function YoutubeModule() {
       document.body.removeChild(link);
       window.URL.revokeObjectURL(downloadUrl);
       await sendLog({
-        logId: crypto.randomUUID(),
         userId: "u123",
         action: "download",
         status: "completed",
