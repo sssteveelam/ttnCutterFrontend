@@ -1,6 +1,7 @@
+import { API_BASE_URL } from "./../config/api";
 import axios from "axios";
 
-const BASE_URL = "http://localhost:8000";
+import { API_ENDPOINTS } from "@/config/api";
 
 export interface Log {
   logId: string;
@@ -14,7 +15,10 @@ export type CreateLog = Omit<Log, "logId" | "timestamp">;
 
 export async function sendLog(logData: CreateLog): Promise<Log> {
   try {
-    const response = await axios.post(`${BASE_URL}/api/logs`, logData);
+    const response = await axios.post(
+      `${(API_ENDPOINTS.logs, logData)}`,
+      logData
+    );
     return response.data;
   } catch (e) {
     console.error("Error sending log:", e);
@@ -24,7 +28,7 @@ export async function sendLog(logData: CreateLog): Promise<Log> {
 
 export async function getLogs(userId: string) {
   try {
-    const response = await axios.get(`${BASE_URL}/api/logs?userId=${userId}`);
+    const response = await axios.get(`${API_ENDPOINTS.logs}?userId=${userId}`);
     return response.data;
   } catch (e) {
     console.error("Error fetching log:", e);

@@ -7,6 +7,7 @@ import Image from "next/image";
 import FormatCard from "./FormatCard";
 import SuccessPopup from "./SuccessPopup";
 import axios from "axios";
+import { API_ENDPOINTS } from "@/config/api";
 
 export default function TiktokModule() {
   const [url, setUrl] = useState<string>("");
@@ -45,7 +46,7 @@ export default function TiktokModule() {
     setProgress(0); // Reset progress bar
     try {
       setStatus(`Đang tải... đừng có mà hối nha!`);
-      const res = await fetch("http://localhost:8000/api/download", {
+      const res = await fetch(API_ENDPOINTS.download, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -134,7 +135,7 @@ export default function TiktokModule() {
 
   const fetchTiktokThumnbnail = async (url: string) => {
     await axios
-      .post("http://localhost:8000/api/get-tiktok-thumbnail", {
+      .post(API_ENDPOINTS.tiktokThumbnail, {
         url: url,
       })
       .then(function (response) {
