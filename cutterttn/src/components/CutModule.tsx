@@ -65,8 +65,14 @@ export default function CutModule() {
         "output.mp4",
       ]);
 
-      const data = await ffmpeg.readFile("output.mp4");
-      const blob = new Blob([data.buffer], { type: "video/mp4" });
+      const out = await ffmpeg.readFile("output.mp4");
+      const bytes =
+        out instanceof Uint8Array ? out : new TextEncoder().encode(out);
+      // Tạo ArrayBuffer “thật” rồi copy dữ liệu vào
+      const ab = new ArrayBuffer(bytes.byteLength);
+      new Uint8Array(ab).set(bytes);
+      const blob = new Blob([ab], { type: "video/mp4" });
+
       const downloadUrl = URL.createObjectURL(blob);
 
       const a = document.createElement("a");

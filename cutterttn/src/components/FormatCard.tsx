@@ -1,8 +1,26 @@
 "use client";
 import { Tooltip } from "react-tooltip";
-import { useState } from "react";
 
-const getQualityStyles = (format, group) => {
+export type Format = {
+  format_id: string;
+  resolution?: string;
+  vcodec?: string;
+  acodec?: string;
+  abr?: number | string;
+  filesize?: number;
+  ext?: string;
+};
+
+type ModuleGroup = "video" | "audio";
+
+type FormatCardProps = {
+  format: Format;
+  group: ModuleGroup;
+  onSelectFormat: (formatId: string) => void;
+  onPopup: (open: boolean) => void;
+};
+
+const getQualityStyles = (format: Format, group: ModuleGroup) => {
   if (group === "audio") {
     // Màu riêng cho audio (ví dụ: màu tím)
     return {
@@ -12,7 +30,8 @@ const getQualityStyles = (format, group) => {
     };
   }
 
-  const resolution = parseInt(format.resolution?.split("x")[1], 10);
+  const [, hStr] = format.resolution?.split("x") ?? [];
+  const resolution = hStr ? parseInt(hStr, 10) : NaN;
 
   if (resolution >= 2160) {
     return {
@@ -42,10 +61,13 @@ const getQualityStyles = (format, group) => {
   }
 };
 
-export default function FormatCard({ format, onSelectFormat, group, onPopup }) {
-  const [popup, setPopup] = useState<boolean>(false);
-
-  const formatBytes = (bytes, decimals = 2) => {
+export default function FormatCard({
+  format,
+  onSelectFormat,
+  group,
+  onPopup,
+}: FormatCardProps) {
+  const formatBytes = (bytes: number | undefined, decimals: number = 2) => {
     if (!bytes || bytes === 0) return "N/A";
     const k = 1024;
     const dm = decimals < 0 ? 0 : decimals;
@@ -54,7 +76,7 @@ export default function FormatCard({ format, onSelectFormat, group, onPopup }) {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + " " + sizes[i];
   };
 
-  const formatText = (format) => {
+  const formatText = (format: Format) => {
     let text = `${
       group === "audio"
         ? `Audio: ${format.acodec}`
@@ -111,7 +133,10 @@ export default function FormatCard({ format, onSelectFormat, group, onPopup }) {
               ? format?.abr
                 ? `${format?.abr}kbps`
                 : "Audio"
-              : `${format?.resolution?.split("x")[1]}p`}
+              : (() => {
+                  const [, h] = format.resolution?.split("x") ?? [];
+                  return h ? `${h}p` : "—";
+                })()}
           </p>
 
           <p className="text-sm text-gray-600">

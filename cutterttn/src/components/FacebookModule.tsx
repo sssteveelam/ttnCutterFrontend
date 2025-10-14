@@ -33,7 +33,7 @@ const Header = () => {
 const isValidUrl = (input: string): boolean => {
   try {
     const url = new URL(input);
-    return url.protocol === "http" || url.protocol === "https:";
+    return url.protocol === "http:" || url.protocol === "https:";
   } catch {
     return false;
   }
@@ -64,10 +64,6 @@ export default function FacebookModule() {
       });
     }
   }, [formatsGrouped, loading]);
-
-  const handlePopupFromChild = (popup) => {
-    setPopupFromChild(popup);
-  };
 
   const handleDownloading = async (formatIdSelected: string) => {
     if (!formatIdSelected || typeof formatIdSelected !== "string") {
@@ -153,7 +149,6 @@ export default function FacebookModule() {
       window.URL.revokeObjectURL(downloadUrl);
 
       await sendLog({
-        logId: crypto.randomUUID(),
         userId: "u123",
         action: "download",
         status: "completed",
@@ -178,7 +173,7 @@ export default function FacebookModule() {
     fetchFacebookThumbnail(url);
   };
 
-  const fetchFacebookThumbnail = (url) => {
+  const fetchFacebookThumbnail = (url: string) => {
     axios
       .post("http://localhost:8000/api/get-facebook-thumbnail", {
         url: url,

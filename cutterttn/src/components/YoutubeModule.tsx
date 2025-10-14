@@ -25,7 +25,7 @@ const Header = () => (
   </div>
 );
 
-export default function YoutubeModule({ title }) {
+export default function YoutubeModule() {
   const [url, setUrl] = useState<string>("");
   const [status, setStatus] = useState<string>("");
   const [formatsGrouped, setFormatsGrouped] = useState<GroupedFormats>({
@@ -143,7 +143,7 @@ export default function YoutubeModule({ title }) {
     }
     const youtubeRegExp =
       /(?:https?:\/\/)?(?:www\.)?(?:m\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?v=|embed\/|v\/|)([\w-]{11})(?:\S+)?/i;
-    let match = url.match(youtubeRegExp);
+    const match = url.match(youtubeRegExp);
     if (match && match[1]) {
       const videoId = match[1];
       const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;

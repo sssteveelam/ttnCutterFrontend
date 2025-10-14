@@ -1,19 +1,17 @@
 "use client";
 import { useState } from "react";
-import Image from "next/image";
 
-import DownloadModule from "../components/DownloadModule";
 import CutModule from "../components/CutModule";
 import LogsPage from "./logs/page";
 import Sidebar from "@/components/Sidebar";
-import ListIcon from "@/components/Icons";
 import FacebookModule from "@/components/FacebookModule";
 import YoutubeModule from "@/components/YoutubeModule";
 import TiktokModule from "@/components/TiktokModule";
 
 export default function HomePage() {
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
-  const [selectedModule, setSelectedModule] = useState<string>("youtube");
+  type ModuleKey = "youtube" | "facebook" | "tiktok" | "cut" | "logs";
+  const [selectedModule, setSelectedModule] = useState<ModuleKey>("youtube");
 
   const renderModule = () => {
     switch (selectedModule) {
@@ -66,10 +64,11 @@ export default function HomePage() {
       <Sidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
-        onNavigate={(key) => {
+        onNavigate={(key: ModuleKey) => {
           setSelectedModule(key);
           setSidebarOpen(false);
         }}
+        activeKey={selectedModule}
       />
 
       {/* main  */}

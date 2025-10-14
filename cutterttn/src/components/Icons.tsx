@@ -1,4 +1,6 @@
-export default function ListIcon({ props }) {
+import { type SVGProps } from "react";
+
+export default function ListIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -14,7 +16,7 @@ export default function ListIcon({ props }) {
   );
 }
 
-export const LinkIcon = (props) => {
+export const LinkIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
@@ -27,10 +29,10 @@ export const LinkIcon = (props) => {
       strokeWidth={2}
       d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
     />
-  </svg>;
-};
+  </svg>
+);
 
-export const SpinnerIcon = (props) => {
+export const SpinnerIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
@@ -42,45 +44,47 @@ export const SpinnerIcon = (props) => {
       cy="12"
       r="10"
       stroke="currentColor"
-      strokeWidth="4"></circle>
+      strokeWidth="4"
+    />
     <path
       className="opacity-75"
       fill="currentColor"
-      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-  </svg>;
-};
+      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+    />
+  </svg>
+);
 
-export const VideoIcon = (props) => {
+export const VideoIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
     fill="currentColor"
     {...props}>
     <path d="M4.5 4.5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3h-15Zm-1.5 3a1.5 1.5 0 0 1 1.5-1.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-15a1.5 1.5 0 0 1-1.5-1.5v-9Zm8.25-1.5a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5h-3ZM9 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm1.5-1.5a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
-  </svg>;
-};
+  </svg>
+);
 
-export const AudioIcon = (props) => {
+export const AudioIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
     fill="currentColor"
     {...props}>
     <path d="M11.25 4.533A9.708 9.708 0 0 0 3.75 3v10.5a3.75 3.75 0 0 0 5.122 3.424A9.72 9.72 0 0 0 11.25 18a9.713 9.713 0 0 0 2.378-.424A3.75 3.75 0 0 0 18.75 13.5V6.311A9.714 9.714 0 0 0 11.25 4.533Z" />
-  </svg>;
-};
+  </svg>
+);
 
-export const FacebookIcon = (props) => {
+export const FacebookIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
     fill="currentColor"
     {...props}>
     <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
-  </svg>;
-};
+  </svg>
+);
 
-export const DownloadIcon = (props) => (
+export const DownloadIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
@@ -94,9 +98,9 @@ export const DownloadIcon = (props) => (
   </svg>
 );
 
-export const VideoQualityIcon = (props) => (
+export const VideoQualityIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
-    className="w-7 h-7" // Điều chỉnh kích thước icon cho phù hợp
+    className="w-7 h-7"
     aria-hidden="true"
     xmlns="http://www.w3.org/2000/svg"
     width="24"
@@ -108,15 +112,15 @@ export const VideoQualityIcon = (props) => (
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth="1.5" // Tăng strokeWidth để icon dễ nhìn hơn
+      strokeWidth="1.5"
       d="M14 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm7 11-6-2V9l6-2v10Z"
     />
   </svg>
 );
 
-export const AudioQualityIcon = (props) => (
+export const AudioQualityIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
-    className="w-7 h-7" // Điều chỉnh kích thước icon cho phù hợp
+    className="w-7 h-7"
     aria-hidden="true"
     xmlns="http://www.w3.org/2000/svg"
     width="24"
@@ -128,15 +132,15 @@ export const AudioQualityIcon = (props) => (
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth="1.5" // Tăng strokeWidth để icon dễ nhìn hơn
+      strokeWidth="1.5"
       d="M17 15.5V5s3 1 3 4m-7-3H4m9 4H4m4 4H4m13 2.4c0 1.326-1.343 2.4-3 2.4s-3-1.075-3-2.4 1.343-2.4 3-2.4 3 1.075 3 2.4Z"
     />
   </svg>
 );
 
-export const YoutubeIcon = (props) => (
+export const YoutubeIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
-    className="h-10 w-auto sm:h-12 text-[#FF0000]" // Kích thước logo responsive
+    className="h-10 w-auto sm:h-12 text-[#FF0000]"
     viewBox="0 0 120 84"
     fill="currentColor"
     xmlns="http://www.w3.org/2000/svg"

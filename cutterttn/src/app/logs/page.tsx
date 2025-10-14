@@ -1,10 +1,11 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, type SVGProps, type ReactNode } from "react";
+
 import { getLogs } from "@/services/logService";
 import { format } from "date-fns";
 
 // Heroicons - Bạn có thể tìm thêm trên https://heroicons.com/
-const DownloadIcon = (props: any) => (
+const DownloadIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
@@ -18,7 +19,7 @@ const DownloadIcon = (props: any) => (
   </svg>
 );
 
-const ScissorsIcon = (props: any) => (
+const ScissorsIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
@@ -32,7 +33,7 @@ const ScissorsIcon = (props: any) => (
   </svg>
 );
 
-const CheckCircleIcon = (props: any) => (
+const CheckCircleIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
@@ -46,7 +47,7 @@ const CheckCircleIcon = (props: any) => (
   </svg>
 );
 
-const XCircleIcon = (props: any) => (
+const XCircleIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
@@ -68,7 +69,9 @@ interface Log {
   timestamp: string; // Giả định log trả về có trường timestamp
 }
 
-const getActionDetails = (action: string) => {
+const getActionDetails = (
+  action: string
+): { text: string; icon: ReactNode } => {
   switch (action) {
     case "download":
       return {
@@ -88,7 +91,9 @@ const getActionDetails = (action: string) => {
   }
 };
 
-const getStatusDetails = (status: string) => {
+const getStatusDetails = (
+  status: string
+): { text: string; className: string; icon: ReactNode } => {
   switch (status) {
     case "completed":
       return {
@@ -120,7 +125,7 @@ export default function LogsPage() {
       try {
         const data = await getLogs("u123");
         // Giả lập dữ liệu timestamp nếu API chưa có
-        const logsWithTimestamp = data.map((log: any) => ({
+        const logsWithTimestamp = data.map((log: Log) => ({
           ...log,
           timestamp: new Date().toISOString(),
         }));

@@ -2,14 +2,17 @@ import axios from "axios";
 
 const BASE_URL = "http://localhost:8000";
 
-interface Log {
+export interface Log {
   logId: string;
   userId: string;
-  action: string;
-  status: string;
+  action: "download" | "cut";
+  status: "completed" | "failed" | "pending";
+  timestamp: string;
 }
 
-export async function sendLog(logData: Log) {
+export type CreateLog = Omit<Log, "logId" | "timestamp">;
+
+export async function sendLog(logData: CreateLog): Promise<Log> {
   try {
     const response = await axios.post(`${BASE_URL}/api/logs`, logData);
     return response.data;
