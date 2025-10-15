@@ -6,7 +6,7 @@ import { UrlInputForm } from "./UrlInputForm";
 import { StatusDisplay } from "./StatusDisplay";
 import { ResultsSection } from "./ResultsSection";
 import { FacebookIcon } from "./Icons";
-import { API_ENDPOINTS } from "@/config/api";
+import { API_ENDPOINTS, DEFAULT_IMPERSONATE_CLIENT } from "@/config/api";
 
 import { sendLog } from "@/services/logService";
 import { getVideoFormats } from "@/services/formatService";
@@ -91,6 +91,7 @@ export default function FacebookModule() {
         body: JSON.stringify({
           url,
           format_id: formatIdSelected,
+          impersonate_client: DEFAULT_IMPERSONATE_CLIENT,
         }),
       });
 
@@ -178,6 +179,7 @@ export default function FacebookModule() {
     axios
       .post(API_ENDPOINTS.facebookThumbnail, {
         url: url,
+        impersonate_client: DEFAULT_IMPERSONATE_CLIENT,
       })
       .then(function (response) {
         setThumbnailUrl(response?.data.thumbnailUrl);

@@ -7,7 +7,7 @@ import Image from "next/image";
 import FormatCard from "./FormatCard";
 import SuccessPopup from "./SuccessPopup";
 import axios from "axios";
-import { API_ENDPOINTS } from "@/config/api";
+import { API_ENDPOINTS, DEFAULT_IMPERSONATE_CLIENT } from "@/config/api";
 
 export default function TiktokModule() {
   const [url, setUrl] = useState<string>("");
@@ -52,6 +52,7 @@ export default function TiktokModule() {
         body: JSON.stringify({
           url,
           format_id: formatIdSelected,
+          impersonate_client: DEFAULT_IMPERSONATE_CLIENT,
         }),
       });
 

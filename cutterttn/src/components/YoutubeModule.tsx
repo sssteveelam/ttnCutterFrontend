@@ -5,7 +5,7 @@ import { UrlInputForm } from "./UrlInputForm";
 import { StatusDisplay } from "./StatusDisplay";
 import { ResultsSection } from "./ResultsSection";
 import { YoutubeIcon } from "./Icons"; // Import YoutubeIcon
-import { API_ENDPOINTS } from "@/config/api";
+import { API_ENDPOINTS, DEFAULT_IMPERSONATE_CLIENT } from "@/config/api";
 
 import { sendLog } from "@/services/logService";
 import { getVideoFormats } from "@/services/formatService";
@@ -70,7 +70,11 @@ export default function YoutubeModule() {
       const res = await fetch(API_ENDPOINTS.download, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, format_id: formatIdSelected }),
+        body: JSON.stringify({
+          url,
+          format_id: formatIdSelected,
+          impersonate_client: DEFAULT_IMPERSONATE_CLIENT,
+        }),
       });
       if (!res.ok) {
         const errorData = await res.json();
