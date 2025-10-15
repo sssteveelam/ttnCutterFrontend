@@ -29,6 +29,31 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Environment configuration
+
+The frontend expects an API base URL that points to your backend service. In development it defaults to `http://localhost:8000`, but in production you should set the `NEXT_PUBLIC_API_BASE_URL` environment variable.
+
+For example, if your backend is deployed on Render at `https://your-backend.onrender.com`, configure the following environment variable in your hosting dashboard (e.g. Vercel, Render, Docker compose secrets, etc.). The platforms will inject the value into `process.env.NEXT_PUBLIC_API_BASE_URL` at build/runtime—you do not hard-code it in the source code:
+
+```
+NEXT_PUBLIC_API_BASE_URL=https://your-backend.onrender.com
+```
+
+All API requests (download, formats, logs, thumbnails) will automatically use this base URL.
+
+### Browser impersonation (yt-dlp)
+
+If your backend relies on `yt-dlp` you may need to impersonate a browser to avoid providers that block automated clients. Set
+`NEXT_PUBLIC_IMPERSONATE_CLIENT` to the desired target (for example `chrome`, `chrome-120`, or `edge:windows-10`). When the
+variable is omitted the frontend will default to `chrome`.
+
+```
+NEXT_PUBLIC_IMPERSONATE_CLIENT=chrome
+```
+
+The value is forwarded to every download, format, and thumbnail request so the backend can invoke `yt-dlp --impersonate` with
+the same client string.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.

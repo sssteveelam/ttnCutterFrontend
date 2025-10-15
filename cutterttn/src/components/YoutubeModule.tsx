@@ -8,6 +8,7 @@ import { YoutubeIcon } from "./Icons"; // Import YoutubeIcon
 
 import { sendLog } from "@/services/logService";
 import { getVideoFormats } from "@/services/formatService";
+import { API_ENDPOINTS, DEFAULT_IMPERSONATE_CLIENT } from "@/config/api";
 import groupFormats, { GrouppedFormats } from "@/utils/format";
 import SuccessPopup from "./SuccessPopup";
 
@@ -66,10 +67,14 @@ export default function YoutubeModule() {
     setProgress(0);
     try {
       setStatus(`Đang tải... đừng có mà hối nha!`);
-      const res = await fetch("http://localhost:8000/api/download", {
+      const res = await fetch(API_ENDPOINTS.download, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, format_id: formatIdSelected }),
+        body: JSON.stringify({
+          url,
+          format_id: formatIdSelected,
+          impersonate_client: DEFAULT_IMPERSONATE_CLIENT,
+        }),
       });
       if (!res.ok) {
         const errorData = await res.json();
